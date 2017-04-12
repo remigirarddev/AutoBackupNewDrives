@@ -2,6 +2,7 @@
 
 # AutoBackupNewDrives.sh
 # take one parameter : $1 destination
+
 # detect new local volumes mounted
 # transfer the new volumes to destination
 # then compare with checksum volume source and destination
@@ -25,7 +26,7 @@ points=""
 
 # create log folder and declare log function
 mkdir -p $logs
-logscript=$logs/logscriptAut.log
+logscript=$logs/logscriptAutoBackupNewDrives.log
 function logger {
     # tee displays in logscript AND in terminal
     echo "`date +%F"_"%H:%M:%S` $1 $2" | tee -a $logscript
@@ -50,10 +51,13 @@ function transfer {
     destinationFolder="$1_`date +%F"_"%H:%M:%S`"
     source=/Volumes/$1/
     destination=$2/$destinationFolder
+
     # rsync create the destination folder and copy
-    # -r recursive, -c checksum, -W force whole-file, -v verbose, --log-file=.log,
+    # -a -rlptgoD, -v verbose,
+    # -r recursive, -l copy symlinks, -p preserve permissions, -t preserve times,
+    # -g preserve group, -o preserve owner (root only), -D preserve devices (root only),
     # --partial keep partial copied files, --stats display stats, --progress display progress,
-    # -a -rlptgoD, --exclude '*~' exclude files
+    # --exclude '*.*' exclude files
     logger INFO "Start rsync with source:$source -- destination:$destination"
     rsync -av --partial --stats --progress \
     --exclude '.DS_Store*' --exclude '.Trashes*' --exclude '.fseventsd*' --exclude '.Spotlight*' \
@@ -70,13 +74,14 @@ function transfer {
     fi
 
     # try a rsync without transfer to compare source and destination
+    # -c checksum to compare before transfer, -n don't transfer
     doChecksum=$(rsync -avnc --stats \
     --exclude '.DS_Store*' --exclude '.Trashes*' --exclude '.fseventsd*' --exclude '.Spotlight*' \
     $source $destination | grep -i "Number of files transferred" | awk -F ": " '{print $2}')
 
     logger INFO "Number of different files: $doChecksum"
 
-    # if number of difference of difference equal zero
+    # if number of difference equal zero
     if [ "$doChecksum" != "0" ]
     then
         logger ERROR "Checksum verification report differences between source and destination"
@@ -167,6 +172,7 @@ do
     for i in "${!volumeArray[@]}"
     do
         logger INFO "Volume detected: ${volumeArray[i]}"
+
 		for item in $destinationList
 		do
             sleep 1
@@ -178,6 +184,7 @@ do
             logger INFO "New ignoreVolumes : $arrayToLog"
             startedDetectingVolumes=false
 		done
+        
 	done
 	sleep $loopDuration
 done
