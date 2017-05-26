@@ -9,7 +9,7 @@ Need xxhsum and pv commands
 
 LAUNCH with command:
 - edit destination file to set destination folders
-- sudo ./AutoBackupNewDrives < ./destinationFile
+- command: ./AutoBackupNewDrives < ./destinationFile
 
 LAUNCH with AppleScript:
 - double click on the AutoBackupNewDrives.app
