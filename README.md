@@ -3,7 +3,7 @@ Bash script to transfer and verify new volumes mounted
 
 INSTALL on mac OS X:
 Need xxhsum and pv commands
-- install brew
+- install [Brew](https://brew.sh/)
 - brew install xxhash
 - brew install pv
 
