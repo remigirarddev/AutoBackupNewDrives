@@ -1,2 +1,17 @@
 # AutoBackupNewDrives
 Bash script to transfer and verify new volumes mounted
+
+INSTALL on mac OS X:
+Need xxhsum and pv commands
+- install brew
+- brew install xxhash
+- brew install pv
+
+LAUNCH with command:
+- edit destination file to set destination folders
+- sudo ./AutoBackupNewDrives < ./destinationFile
+
+LAUNCH with AppleScript:
+- double click on the AutoBackupNewDrives.app
+- enter your destination folders
+- click launch
