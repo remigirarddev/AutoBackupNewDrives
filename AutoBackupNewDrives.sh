@@ -45,10 +45,10 @@ logJob (){
 
 
 
-logger INFO "###################################################"
+logger INFO "###############################"
 logger INFO "Welcome to AutoBackupNewDrives"
-logger INFO "Version 1.0 - TSF - Remi Girard"
-logger INFO "###################################################"
+logger INFO "Version 1.0 - Remi Girard"
+logger INFO "###############################"
 
 # send destinationList to destinationArray and display the destinations
 while read item
