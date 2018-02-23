@@ -85,7 +85,7 @@ transferRsync () {
     # -g preserve group, -o preserve owner (root only), -D preserve devices (root only),
     # --partial keep partial copied files, --stats display stats, --progress display progress,
     # --exclude '*.*' exclude files
-    # other: -n ssh
+    # other: -e ssh
     logger INFO "Start rsync with source:$sourceTransfer -- destination:$destinationTransfer"
     rsync -av --partial --stats --progress \
     --exclude '.DS_Store*' --exclude '.Trashes*' --exclude '.fseventsd*' --exclude '.Spotlight*' \
